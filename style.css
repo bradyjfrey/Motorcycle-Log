@@ -478,3 +478,87 @@
   /* Dark Gauge: active tab keeps a neutral label, icon carries the accent. */
   :root[data-skin="gauge"] .tab.active{color:var(--text);}
   :root[data-skin="gauge"] .tab.active svg{fill:var(--accent);}
+
+  /* =====================================================================
+     WIDE LAYOUTS (foldables unfolded, tablets, desktop)
+     The base rules above are the folded-phone column. From 600px the column
+     widens and lists go multi-column (unfolded, held vertically); from
+     800px in landscape the tabs become a side rail and the log screen
+     splits into two panes (unfolded, held horizontally).
+     ===================================================================== */
+  @media (min-width:600px){
+    body{max-width:760px;}
+    nav{max-width:760px;}
+    .sheet{max-width:560px;}
+    header{padding:22px 28px 14px;}
+    main{padding:12px 24px calc(104px + env(safe-area-inset-bottom));}
+
+    .odo-card{padding:26px 26px 28px;}
+    .odo-input input,
+    :root[data-skin] .odo-input input{font-size:4.8rem;}
+
+    /* Service cards: two across, matched in height per row. */
+    #due-summary, #svc-list{
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    .svc{margin-bottom:0;}
+
+    /* History: rides flow in columns under a full-width month heading. */
+    .month-block{
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px; margin-bottom:24px;
+    }
+    .month-head{grid-column:1 / -1; padding-bottom:2px;}
+    .ride{margin-bottom:0;}
+    .ride.service-row{grid-column:1 / -1;}
+
+    #screen-settings.active{
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:0 28px; align-items:start;
+    }
+  }
+
+  @media (min-width:800px) and (orientation:landscape){
+    body{
+      max-width:1180px;
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr);
+      grid-template-rows:auto auto minmax(0,1fr);
+      grid-template-areas:"stripe stripe" "nav header" "nav main";
+    }
+    #stripe{grid-area:stripe;}
+    header{grid-area:header; padding-right:calc(28px + env(safe-area-inset-right));}
+    main{
+      grid-area:main; min-height:0;
+      padding:12px calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 24px;
+    }
+
+    /* Tabs become a rail down the left edge. */
+    nav, :root[data-skin="roadster"] nav{
+      grid-area:nav; position:static; transform:none;
+      width:calc(96px + env(safe-area-inset-left)); max-width:none;
+      flex-direction:column; justify-content:center; gap:10px;
+      padding:12px 6px calc(12px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+      background:none; backdrop-filter:none;
+      border-top:0; border-right:1px solid var(--line);
+    }
+    :root[data-skin="roadster"] nav{border-right-width:2px;}
+    .tab{flex:none; padding:12px 0; font-size:.72rem;}
+
+    /* Log: odometer on the left, what's coming up on the right. */
+    #screen-log.active{
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:24px; align-items:start;
+    }
+    .next-due{margin-top:6px;}
+    #due-summary{grid-template-columns:minmax(0,1fr); align-items:start;}
+
+    #svc-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+    .month-block{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));}
+    #screen-settings.active{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));}
+  }
+  /* Pin the odometer while the right pane scrolls, when there's height for it. */
+  @media (min-width:800px) and (orientation:landscape) and (min-height:560px){
+    .odo-card{position:sticky; top:0;}
+  }
